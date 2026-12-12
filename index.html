@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guna Milan Calculator</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Guna Milan</h1>
+    <p>Kundli matching from dates of birth, scored out of 36.</p>
+  </header>
+
+  <section aria-labelledby="ask">
+    <h2 id="ask">What would you like to do?</h2>
+    <div class="modes">
+      <button type="button" class="mode" data-mode="compare" aria-pressed="false">
+        <strong>Check compatibility</strong><span>I have two dates of birth and want their score.</span></button>
+      <button type="button" class="mode" data-mode="find" aria-pressed="false">
+        <strong>Find matching dates</strong><span>I have one date and time of birth and want the dates that match it.</span></button>
+    </div>
+  </section>
+
+  <form id="form" novalidate hidden>
+    <fieldset class="role" id="role">
+      <legend>Whose date of birth do you have?</legend>
+      <label><input type="radio" name="role" value="groom" checked> Groom</label>
+      <label><input type="radio" name="role" value="bride"> Bride</label>
+    </fieldset>
+    <fieldset class="groom">
+      <legend>Groom</legend>
+      <label>Date of birth <input type="date" name="groomDate" min="1900-01-01" required></label>
+      <label>Time of birth (optional) <input type="time" name="groomTime"></label>
+      <label>Birthplace time zone <select name="groomZone"></select></label>
+    </fieldset>
+    <fieldset class="bride">
+      <legend>Bride</legend>
+      <label>Date of birth <input type="date" name="brideDate" min="1900-01-01" required></label>
+      <label>Time of birth (optional) <input type="time" name="brideTime"></label>
+      <label>Birthplace time zone <select name="brideZone"></select></label>
+    </fieldset>
+    <fieldset class="range" id="range">
+      <legend>Search range</legend>
+      <label>Years before and after this date of birth
+        <input type="number" name="years" min="1" max="50" step="1" value="10" inputmode="numeric"></label>
+      <p class="muted" id="span"></p>
+    </fieldset>
+    <div class="actions">
+      <button type="submit" id="submit">Calculate score</button>
+      <button type="button" id="switch" class="secondary" aria-label="Switch groom and bride details" title="Switch groom and bride details">⇄ Switch</button>
+      <p id="hint"></p>
+    </div>
+    <p id="error" role="alert" hidden></p>
+  </form>
+
+  <section id="result" aria-live="polite" hidden></section>
+
+  <footer>
+    <p>Uses the Lahiri ayanamsa. Vashya, Yoni and Gana tables vary between traditions, so other calculators may differ by a point or two. Guna Milan is a traditional practice, not a scientific measure of compatibility.</p>
+  </footer>
+</main>
+<script src="guna-milan.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
